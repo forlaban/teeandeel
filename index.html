@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Laban ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="loveletter.css">
+    
+    <style>
+        /* Floating Hearts Styling */
+        .floating-heart {
+            position: absolute;
+            bottom: 0;
+            background-color: #ff4d6d;
+            width: 15px;
+            height: 15px;
+            transform: rotate(45deg);
+            animation: floatUp 4s infinite ease-in;
+            opacity: 0;
+            z-index: 5;
+        }
+        .floating-heart::before, .floating-heart::after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+        }
+        .floating-heart::before { top: -8px; left: 0; }
+        .floating-heart::after { left: -8px; top: 0; }
+
+        @keyframes floatUp {
+            0% { bottom: 0; opacity: 1; transform: rotate(45deg) scale(0.5); }
+            100% { bottom: 100%; opacity: 0; transform: rotate(45deg) scale(1.2); }
+        }
+
+        /* Game Box Hidden State */
+        .hidden-box { display: none !important; }
+
+        /* Glowing Game Heart */
+        @keyframes pulse-glow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px #ff4d6d); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 15px #ff4d6d); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 5px #ff4d6d); }
+        }
+        .glowing-heart {
+            animation: pulse-glow 1.5s infinite ease-in-out;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envlope-wrapper">
+        <div id="envelope" class="close">
+            <div class="front flap"></div>
+            <div class="front pocket"></div>
+            <div class="letter">
+                <div class="words line1">To: My Love Laban,</div>
+                <div class="words line2">Dear babe, I love you</div>
+                <div class="words line3">soooo so much</div>
+                <div class="words line4">And its us forever 💖</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="reset">
+        <button id="open">Open Letter</button>
+        <button id="reset">Close Letter</button>
+    </div>
+
+    <div class="my-photos" style="text-align: center; margin-top: 30px;">
+      <div class="photo-wrapper" style="position: relative; display: inline-block; overflow: hidden; border-radius: 15px;">
+        <img src="images/bae.jpeg" alt="My love" style="width: 300px; display: block;">
+        
+        <span class="floating-heart" style="left:10%; animation-duration:4s;"></span>
+        <span class="floating-heart" style="left:30%; animation-duration:6s;"></span>
+        <span class="floating-heart" style="left:50%; animation-duration:5s;"></span>
+        <span class="floating-heart" style="left:70%; animation-duration:7s;"></span>
+        <span class="floating-heart" style="left:90%; animation-duration:4.5s;"></span>
+
+        <div class="cover" onclick="this.style.display='none'" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #ffb3c1; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: 'Dancing Script'; font-size: 24px; z-index: 10;">
+          Forever Mine 💖 <br> Click Me
+        </div>
+      </div>
+    </div>
+
+    <div id="game-section" style="text-align:center; margin-top:50px; padding-bottom: 100px; font-family: 'Dancing Script', cursive;">
+        <div id="game-instructions">
+            <h3 style="color: #d9534f; font-size: 32px;">Fill the heart with love... ❤️</h3>
+            <p style="color: #777; font-size: 18px;">Click the heart 5 times to unlock my message!</p>
+        </div>
+
+        <div id="heart-btn-wrapper" style="margin: 40px auto; min-height: 200px; display: flex; justify-content: center; align-items: center;">
+            <button id="click-heart" class="glowing-heart" style="font-size: 60px; background: none; border: none;">❤️</button>
+        </div>
+        
+        <div id="voice-message" class="hidden-box" style="margin: 40px auto; background: #fff5f7; padding: 30px; border-radius: 20px; border: 3px dashed #ffb3c1; width: 80%; max-width: 400px; position: relative; box-shadow: 0 10px 25px rgba(255, 179, 193, 0.4);">
+            <span style="position: absolute; top: -15px; left: -15px; font-size: 30px;">💖</span>
+            <span style="position: absolute; bottom: -15px; right: -15px; font-size: 30px;">💝</span>
+            <h2 style="color: #e60073; font-size: 28px; margin-top: 0;">You Filled My Heart!</h2>
+            <audio controls style="width: 100%; margin-top: 15px;">
+                <source src="audio/voice1.m4a" type="audio/mp4">
+            </audio>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#open").click(function () { $("#envelope").addClass("open").removeClass("close"); });
+            $("#reset").click(function () { $("#envelope").addClass("close").removeClass("open"); });
+
+            let count = 0;
+            const heartBtn = document.getElementById('click-heart');
+            const voiceBox = document.getElementById('voice-message');
+            const instructions = document.getElementById('game-instructions');
+
+            heartBtn.addEventListener('click', function() {
+                count++;
+                let newSize = 60 + (count * 25); 
+                heartBtn.style.fontSize = newSize + "px";
+
+                if (count >= 5) {
+                    heartBtn.style.display = 'none'; 
+                    instructions.style.display = 'none'; 
+                    voiceBox.setAttribute('style', 'display: block !important; margin: 40px auto; background: #fff5f7; padding: 30px; border-radius: 20px; border: 3px dashed #ffb3c1; width: 80%; max-width: 400px; position: relative; box-shadow: 0 10px 25px rgba(255, 179, 193, 0.4);');
+                    voiceBox.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
